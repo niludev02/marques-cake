@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar | Marques Cake</title>
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body class="login-page">
+    <main class="login-card">
+        <a class="login-brand" href="{% url 'usuarios:login' %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10.5V8.8A5 5 0 0 1 17 8.8v1.7M5.5 10.5h13l1 8.5H4.5l1-8.5Z"/>
+                <path d="M8 10.5v-1.8a4 4 0 0 1 8 0v1.8M9 7.2c1.2.7 2.1.7 3 0M12 7.2c.9.7 1.8.7 3 0"/>
+            </svg>
+            <span>Marques Cake</span>
+        </a>
+        <h1>Acesse sua conta</h1>
+        <p class="login-description">Entre para acessar o painel administrativo.</p>
+
+        {% if form.errors %}
+            <div class="login-error" role="alert">
+                Usuário ou senha incorretos. Verifique seus dados e tente novamente.
+            </div>
+        {% endif %}
+
+        <form method="post" class="login-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <label for="id_username">Usuário</label>
+            <input
+                type="text"
+                name="username"
+                id="id_username"
+                autocomplete="username"
+                autocapitalize="none"
+                required
+                autofocus
+            >
+            <label for="id_password">Senha</label>
+            <input
+                type="password"
+                name="password"
+                id="id_password"
+                autocomplete="current-password"
+                required
+            >
+            <button type="submit">Entrar</button>
+        </form>
+    </main>
+</body>
+</html>
